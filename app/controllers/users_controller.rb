@@ -11,7 +11,8 @@ class UsersController < ApplicationController
   def create
     @user = User.new(user_params)
     if @user.save   # sign up後は新規登録画面かつマイページに遷移したい
-      redirect_to new_session_path, notice: "Welcome! You have signed up successfully."
+      start_new_session_for @user
+      redirect_to user_path(@user), notice: "Welcome! You have signed up successfully."
     else
       render :new, status: :unprocessable_entity
     end
@@ -50,7 +51,7 @@ class UsersController < ApplicationController
 
   def is_matching_login_user
     user = User.find(params[:id])
-    unless user.id == Current.user&s.id
+    unless user.id == Current.user&.id
       redirect_to user_path(Current.user&.id)
     end
   end
