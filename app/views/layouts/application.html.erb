@@ -93,12 +93,20 @@
       </nav>
     </header>
 
+    <% if notice %>
+      <p id="notice"><%= notice %></p>
+    <% end %>
+
+    <% if alert %>
+      <p id="alert"><%= alert %></p>
+    <% end %>
+
     <%= yield %>
     
     <footer>
     <div class="container mt-5">
-      <div class="row justify-content-center">
-        <div class="mx-auto">
+      <div class="row">
+        <div class="mx-auto text-center">
           <p>CopyRight Infratop.inc</p>
         </div>
       </div>

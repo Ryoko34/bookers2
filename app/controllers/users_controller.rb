@@ -1,6 +1,8 @@
 class UsersController < ApplicationController
 #未認証のアクセスを許可するためのメソッド
-allow_unauthenticated_access only: [:new, :create]
+  allow_unauthenticated_access only: [:new, :create]
+
+  before_action :is_matching_login_user, only: [:edit, :update]
 
   def new
     @user = User.new
@@ -44,6 +46,13 @@ allow_unauthenticated_access only: [:new, :create]
 
   def user_params
     params.require(:user).permit(:name, :email_address, :password, :password_confirmation, :profile_image, :introduction)
+  end
+
+  def is_matching_login_user
+    user = User.find(params[:id])
+    unless user.id == Current.user&s.id
+      redirect_to user_path(Current.user&.id)
+    end
   end
 
 end
